@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./apps/backend
+      target: production
+    profiles: ["prod"]
+    restart: always
+    env_file:
+      - ./apps/backend/.env
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://${MONGO_ROOT_USER:-admin}:${MONGO_ROOT_PASSWORD:-secret123}@mongo:27017/${MONGO_DB_NAME:-product_dashboard}?authSource=admin
+    ports:
+      - "4000:4000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./apps/frontend
+      target: production
+    profiles: ["prod"]
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

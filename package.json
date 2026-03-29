@@ -1,0 +1,11 @@
+{
+  "name": "product-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=8"
+  }
+}
